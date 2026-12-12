@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { allPosts } from '@/lib/posts';
 import { BlogCard } from '@/components/blog/BlogCard';
 import { BlogLayout } from '@/components/blog/BlogLayout';
+import { SubscribeBox } from '@/components/blog/SubscribeBox';
 import { SEO } from '@/components/SEO';
 import '../../styles/blog.css';
 
@@ -45,6 +46,9 @@ const BlogHome = () => {
         <div className="flex flex-col gap-8">
           <header className="mb-2">
             <h1 className="text-4xl font-bold mb-6">Recent Blogs</h1>
+            <div className="mb-6">
+              <SubscribeBox />
+            </div>
             {/* Tag filter */}
             {allTags.length > 0 && (
               <div className="flex flex-wrap gap-2">

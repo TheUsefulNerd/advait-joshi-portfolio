@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { supabase } from '@/lib/supabase';
-import type { QuestionInsert, SubscriberInsert } from '@/lib/supabase';
+import type { QuestionInsert } from '@/lib/supabase';
+import { subscribeEmail } from '@/lib/newsletter';
 import { MessageSquare, Mail, X, Send } from 'lucide-react';
 import '@/styles/blog.css';
 
@@ -52,16 +53,11 @@ export function FloatingWidget({ currentPostSlug, currentPostTitle }: FloatingWi
     if (!sEmail.trim()) return;
 
     setSStatus('submitting');
-    const payload: SubscriberInsert = {
-      email: sEmail.trim().toLowerCase(),
-    };
-
-    const { error } = await supabase.from('subscribers').insert(payload);
-    if (error) {
-      // Handle unique constraint error specifically if possible, but for now generic error
-      console.error('Subscribe error:', error);
+    const result = await subscribeEmail(sEmail);
+    if (result === 'error') {
       setSStatus('error');
     } else {
+      // 'already' also shows success: the confirmation email (or their subscription) already exists
       setSStatus('success');
       setSEmail('');
       setTimeout(() => setSStatus('idle'), 8000);
