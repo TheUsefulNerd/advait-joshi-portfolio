@@ -72,7 +72,7 @@ const BlogPost = () => {
         description={post.description} 
         type="article" 
         image={post.image}
-        url={`https://advaitjoshi.com/blog/${post.slug}`} 
+        url={`/blog/${post.slug}`}
       />
       <BlogLayout
         rightSidebar={

@@ -1,13 +1,26 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Missing Supabase environment variables. Check your .env file.');
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+
+// If the env vars are missing (e.g. not set in Vercel), don't crash the whole site:
+// only the forms that write to Supabase fail, and they already show an error message.
+function unconfiguredClient(): SupabaseClient {
+  console.error(
+    'Supabase is not configured: set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY ' +
+      '(locally in .env, on Vercel in Settings -> Environment Variables) and rebuild.'
+  );
+  const error = { message: 'Supabase is not configured', details: '', hint: '', code: 'NOT_CONFIGURED' };
+  return {
+    from: () => ({ insert: async () => ({ data: null, error }) }),
+  } as unknown as SupabaseClient;
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+export const supabase: SupabaseClient = isSupabaseConfigured
+  ? createClient(supabaseUrl!, supabaseAnonKey!)
+  : unconfiguredClient();
 
 // ── Table type helpers (anon insert only) ─────────────────────────────────────
 

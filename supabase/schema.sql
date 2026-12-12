@@ -27,7 +27,7 @@ CREATE TABLE public.subscribers (
   id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
   email text NOT NULL UNIQUE,
   confirmed boolean DEFAULT false,
-  unsubscribe_token uuid DEFAULT gen_random_uuid(),
+  unsubscribe_token uuid NOT NULL UNIQUE DEFAULT gen_random_uuid(), -- confirm + unsubscribe links
   subscribed_at timestamp with time zone DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
@@ -41,7 +41,10 @@ ALTER TABLE public.subscribers ENABLE ROW LEVEL SECURITY;
 -- Anonymous Insert Policies (allows the website to send data)
 CREATE POLICY "Allow anonymous inserts for questions" ON public.questions FOR INSERT TO anon WITH CHECK (true);
 CREATE POLICY "Allow anonymous inserts for feedback" ON public.content_feedback FOR INSERT TO anon WITH CHECK (true);
-CREATE POLICY "Allow anonymous inserts for subscribers" ON public.subscribers FOR INSERT TO anon WITH CHECK (true);
+-- Subscribers: anon may only insert unconfirmed, lowercase emails (confirmation happens via email link)
+CREATE POLICY "Allow anonymous inserts for subscribers" ON public.subscribers FOR INSERT TO anon
+  WITH CHECK (confirmed IS NOT TRUE AND email = lower(trim(email)));
+CREATE UNIQUE INDEX subscribers_email_lower_key ON public.subscribers (lower(email));
 
 -- Authenticated Full Access Policies (for your future Admin Dashboard)
 CREATE POLICY "Allow authenticated full access questions" ON public.questions FOR ALL TO authenticated USING (true);

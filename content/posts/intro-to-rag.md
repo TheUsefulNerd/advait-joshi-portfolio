@@ -1,6 +1,6 @@
 ---
 title: "Intro to RAG"
-slug: "RAG"
+slug: "intro-to-rag"
 description: "A deep dive into the architecture of Retrieval Augmented Generation."
 date: "2026-06-22"
 tags: ["RAG", "Introductory Blogs"]

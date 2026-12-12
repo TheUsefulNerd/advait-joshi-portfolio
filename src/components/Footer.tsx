@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Github, Linkedin, Mail, MapPin, Heart, Coffee, Zap } from 'lucide-react';
+import { CONTACT_EMAIL } from '@/lib/site';
 
 export const Footer = () => {
   return (
@@ -42,7 +43,7 @@ export const Footer = () => {
               {[
                 { name: 'About Me', path: '/portfolio/about' },
                 { name: 'Experience', path: '/portfolio/experience' },
-                { name: 'Projects', path: '/portfolio/projects' },
+                { name: 'Projects', path: '/projects' },
                 { name: 'Education', path: '/portfolio/about#education' }
               ].map((link, index) => (
                 <Link
@@ -63,7 +64,7 @@ export const Footer = () => {
               {[
                 { name: 'GitHub', icon: Github, href: 'https://github.com/TheUsefulNerd', newTab: true },
                 { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com/in/advaitszone', newTab: true },
-                { name: 'Email', icon: Mail, href: 'mailto:advaitszone@gmail.com', newTab: true }
+                { name: 'Email', icon: Mail, href: `mailto:${CONTACT_EMAIL}`, newTab: true }
               ].map((social, index) => {
                 const Icon = social.icon;
                 return (
