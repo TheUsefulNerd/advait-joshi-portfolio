@@ -35,7 +35,16 @@ export function requireSecret(req: Request): Response | null {
     return json({ error: 'Server not configured' }, 500)
   }
   const header = req.headers.get('Authorization') ?? ''
-  if (!timingSafeEqual(header, `Bearer ${secret}`)) return json({ error: 'Unauthorized' }, 401)
+  if (!timingSafeEqual(header, `Bearer ${secret}`)) {
+    // Explain why (never the value) so webhook misconfigurations are easy to spot in the logs
+    const reason = !header
+      ? 'no Authorization header'
+      : !header.startsWith('Bearer ')
+        ? 'Authorization header must be "Bearer <BLAST_SECRET>" (with one space after Bearer)'
+        : 'secret does not match BLAST_SECRET'
+    console.warn(`Unauthorized: ${reason}`)
+    return json({ error: 'Unauthorized' }, 401)
+  }
   return null
 }
 
