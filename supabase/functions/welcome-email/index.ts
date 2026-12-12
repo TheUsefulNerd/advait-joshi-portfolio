@@ -5,7 +5,7 @@
 // Webhook payload: { type: 'INSERT', table: 'subscribers', record: { email, confirmed, unsubscribe_token, ... } }
 // Can also be called manually with { email } to resend the confirmation.
 // Deploy with: supabase functions deploy welcome-email --no-verify-jwt
-import { SITE_URL, button, confirmUrl, db, json, layout, requireSecret, sendEmail } from '../_shared/email.ts'
+import { SITE_URL, absoluteUrl, button, confirmUrl, db, json, layout, requireSecret, sendEmail } from '../_shared/email.ts'
 
 interface Subscriber {
   email: string
@@ -13,38 +13,74 @@ interface Subscriber {
   unsubscribe_token: string
 }
 
+const perks: [string, string, string][] = [
+  ['&#128221;', 'New posts', 'Deep dives on building real AI systems: the design decisions, the trade-offs, and what breaks in production.'],
+  ['&#128736;&#65039;', 'Project case studies', 'How I built things, with the architecture, the numbers, and what I would change.'],
+  ['&#128172;', 'A direct line to me', "Reply to any email with a question or a topic you'd like me to cover. I read every one."],
+]
+
 function buildHtml(confirm: string): string {
+  const avatar = absoluteUrl('/Linkedin PFP.jpg')
+  const perkRows = perks
+    .map(
+      ([icon, title, text]) => `
+      <tr>
+        <td width="40" valign="top" style="padding:0 0 16px;font-size:22px;line-height:1.3;">${icon}</td>
+        <td valign="top" style="padding:0 0 16px;">
+          <p class="text" style="margin:0;font-size:15px;line-height:1.5;color:#1a1a1a;"><strong>${title}</strong><br><span class="muted" style="color:#4b5563;">${text}</span></p>
+        </td>
+      </tr>`
+    )
+    .join('')
+  const link = (path: string, label: string) =>
+    `<a href="${SITE_URL}${path}" style="color:#2c3e73;font-weight:600;text-decoration:none;">${label}</a>`
+
   const body = `
-    <h1 class="h1 text" style="margin:0 0 16px;font-size:26px;line-height:1.25;font-weight:700;color:#1a1a1a;">One click to confirm</h1>
-    <p class="text" style="margin:0 0 24px;color:#1a1a1a;">Thanks for subscribing! Please confirm your email so I can send you new posts.</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px;">
+      <tr>
+        <td width="56" valign="middle"><img src="${avatar}" width="56" height="56" alt="Advait Joshi" style="display:block;width:56px;height:56px;border-radius:50%;border:0;object-fit:cover;"></td>
+        <td valign="middle" style="padding-left:14px;">
+          <p class="text" style="margin:0;font-size:20px;font-weight:700;line-height:1.3;color:#1a1a1a;">Hello! I'm Advait &#128075;</p>
+          <p class="muted" style="margin:2px 0 0;font-size:14px;color:#6b7280;">AI Engineer &middot; writing at ${SITE_URL.replace(/^https?:\/\//, '')}</p>
+        </td>
+      </tr>
+    </table>
+    <p class="text" style="margin:0 0 24px;color:#1a1a1a;">Thanks for subscribing to my blog! There's just one step left: confirm that this is really your email.</p>
     ${button(confirm, 'Confirm my subscription')}
-    <p class="muted" style="margin:24px 0 0;font-size:14px;color:#6b7280;">If you didn't sign up, ignore this email and you won't hear from me again.</p>
-    <hr class="rule" style="border:0;border-top:1px solid #e3e6eb;margin:28px 0;">
-    <p class="text" style="margin:0 0 12px;color:#1a1a1a;">I write about building real AI systems: the design decisions, the trade-offs, and what breaks when a prototype meets production. Explaining things clearly helps me understand them better too, so we both learn.</p>
-    <p class="text" style="margin:0;color:#1a1a1a;">Got a question or a topic you'd like me to cover? Just reply to this email. I read every one.</p>`
+    <p class="muted" style="margin:16px 0 0;font-size:13px;color:#6b7280;">Didn't sign up? Just ignore this email and you won't hear from me again.</p>
+    <hr class="rule" style="border:0;border-top:1px solid #e3e6eb;margin:28px 0 24px;">
+    <p class="muted" style="margin:0 0 16px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#6b7280;">What you'll get</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${perkRows}</table>
+    <hr class="rule" style="border:0;border-top:1px solid #e3e6eb;margin:8px 0 20px;">
+    <p class="text" style="margin:0 0 20px;font-size:15px;color:#1a1a1a;">While you're here: ${link('/blog', 'Read the blog')} &middot; ${link('/projects', 'See my projects')} &middot; ${link('/portfolio/about', 'About me')}</p>
+    <p class="text" style="margin:0;color:#1a1a1a;">Thanks,<br>Advait</p>`
   return layout({
-    preheader: 'Confirm your subscription to new posts from Advait Joshi.',
+    preheader: "One click to confirm, then you'll get my new posts as soon as they're out.",
     body,
+    accent: true,
     footerNote: `You are getting this because this address was entered on ${SITE_URL.replace(/^https?:\/\//, '')}.`,
   })
 }
 
 function buildText(confirm: string): string {
   return [
-    'One click to confirm',
+    "Hello! I'm Advait.",
     '',
-    'Thanks for subscribing! Please confirm your email so I can send you new posts:',
+    "Thanks for subscribing to my blog! There's just one step left: confirm that this is really your email:",
     confirm,
     '',
-    "If you didn't sign up, ignore this email and you won't hear from me again.",
+    "Didn't sign up? Just ignore this email and you won't hear from me again.",
     '',
-    'I write about building real AI systems: the design decisions, the trade-offs,',
-    'and what breaks when a prototype meets production.',
-    "Got a question or a topic you'd like me to cover? Just reply to this email.",
+    "What you'll get:",
+    '- New posts: deep dives on building real AI systems.',
+    '- Project case studies: architecture, numbers, and what I would change.',
+    "- A direct line to me: reply to any email with a question or topic.",
     '',
-    '--',
-    'Advait Joshi',
-    SITE_URL,
+    `Blog: ${SITE_URL}/blog`,
+    `Projects: ${SITE_URL}/projects`,
+    '',
+    'Thanks,',
+    'Advait',
   ].join('\n')
 }
 

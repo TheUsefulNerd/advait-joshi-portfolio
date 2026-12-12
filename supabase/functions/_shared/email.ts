@@ -103,9 +103,11 @@ interface LayoutOptions {
   /** Footer reason line + optional unsubscribe link */
   footerNote: string
   unsubscribe?: string
+  /** Thin brand-coloured bar on top of the card */
+  accent?: boolean
 }
 
-export function layout({ preheader, body, footerNote, unsubscribe }: LayoutOptions): string {
+export function layout({ preheader, body, footerNote, unsubscribe, accent }: LayoutOptions): string {
   const year = new Date().getFullYear()
   return `<!DOCTYPE html>
 <html lang="en">
@@ -126,6 +128,7 @@ export function layout({ preheader, body, footerNote, unsubscribe }: LayoutOptio
       .bg { background-color:#111111 !important; }
       .card { background-color:#1c1c1c !important; border-color:#2e2e2e !important; }
       .rule { border-color:#2e2e2e !important; }
+      .accent { border-top-color:#5b6fb8 !important; }
       .text { color:#e8e8e8 !important; }
       .muted { color:#a0a0a0 !important; }
       a { color:#9db4ff !important; }
@@ -146,7 +149,7 @@ export function layout({ preheader, body, footerNote, unsubscribe }: LayoutOptio
             </td>
           </tr>
           <tr>
-            <td class="card pad text" bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #e3e6eb;border-radius:12px;padding:36px 40px;color:#1a1a1a;font-size:16px;line-height:1.6;">
+            <td class="card pad text${accent ? ' accent' : ''}" bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #e3e6eb;${accent ? `border-top:4px solid ${BRAND};` : ''}border-radius:12px;padding:36px 40px;color:#1a1a1a;font-size:16px;line-height:1.6;">
               ${body}
             </td>
           </tr>
