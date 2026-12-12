@@ -10,6 +10,7 @@ import { Progress } from '@/components/ui/progress';
 import { Footer } from '@/components/Footer';
 import { SEO } from '@/components/SEO';
 import { useToast } from '@/hooks/use-toast';
+import { CONTACT_EMAIL } from '@/lib/site';
 import {
   Brain, Network, Shield, Code2, Github, Linkedin, Mail,
   MapPin, Zap, GraduationCap, Calendar, Award,
@@ -81,11 +82,11 @@ const certifications = [
 const socialLinks = [
   { name: 'GitHub', icon: Github, href: 'https://github.com/TheUsefulNerd' },
   { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com/in/advaitszone' },
-  { name: 'Email', icon: Mail, href: 'mailto:advaitszone@gmail.com' },
+  { name: 'Email', icon: Mail, href: `mailto:${CONTACT_EMAIL}` },
 ];
 
 const contactMethods = [
-  { title: 'Email', value: 'advaitszone@gmail.com', href: 'mailto:advaitszone@gmail.com', icon: Mail, color: 'purple' },
+  { title: 'Email', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, icon: Mail, color: 'purple' },
   { title: 'Phone', value: '+91 9515445545', href: 'tel:+919515445545', icon: Phone, color: 'blue' },
   { title: 'Location', value: 'Hyderabad, India', href: '#', icon: MapPin, color: 'pink' }
 ];

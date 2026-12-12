@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import { CONTACT_EMAIL } from '@/lib/site';
 
 export function Hero() {
   const [text, setText] = useState('');
@@ -32,6 +33,7 @@ export function Hero() {
             </h1>
             
             <div className="text-lg md:text-xl text-foreground-muted leading-relaxed">
+              {/* TODO: headline is outdated (TechPeek / DRDO / IIT Kanpur). Replace with the new text from Advait. */}
               <div>
                 ML Engineer Intern @TechPeek | AI Engineer Intern @DRDO | Research Intern @IIT Kanpur | SVIT CSE(Data Science) ’2027
               </div>
@@ -48,6 +50,17 @@ export function Hero() {
               className="border-purple/40 text-purple hover:bg-purple/10 hover:border-purple/70 px-8 py-3 text-base font-semibold transition-all duration-200"
             >
               Portfolio
+            </Button>
+          </Link>
+
+          {/* Projects — outline/secondary */}
+          <Link to="/projects">
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-purple/40 text-purple hover:bg-purple/10 hover:border-purple/70 px-8 py-3 text-base font-semibold transition-all duration-200"
+            >
+              Projects
             </Button>
           </Link>
 
@@ -82,7 +95,7 @@ export function Hero() {
             {[
               { icon: Github, href: 'https://github.com/TheUsefulNerd', label: 'GitHub' },
               { icon: Linkedin, href: 'https://linkedin.com/in/advaitszone', label: 'LinkedIn' },
-              { icon: Mail, href: 'mailto:advaitszone@gmail.com', label: 'Email' },
+              { icon: Mail, href: `mailto:${CONTACT_EMAIL}`, label: 'Email' },
             ].map((social, index) => {
               const Icon = social.icon;
               return (

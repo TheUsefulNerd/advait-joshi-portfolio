@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { useEffect } from "react";
 import { Analytics } from "@vercel/analytics/react";
@@ -12,8 +12,11 @@ import { Navigation } from "@/components/Navigation";
 import Home from "./pages/Home";
 import PortfolioAbout from "./pages/portfolio/About";
 import Experience from "./pages/Experience";
-import Projects from "./pages/Projects";
 import Skills from "./pages/Skills";
+
+// Projects pages
+import ProjectsIndex from "./pages/projects/ProjectsIndex";
+import ProjectDetail from "./pages/projects/ProjectDetail";
 
 // Blog pages
 import BlogHome from "./pages/blog/BlogHome";
@@ -51,18 +54,27 @@ const App = () => (
               {/* Portfolio mode routes */}
               <Route path="/portfolio/about" element={<PortfolioAbout />} />
               <Route path="/portfolio/experience" element={<Experience />} />
-              <Route path="/portfolio/projects" element={<Projects />} />
+              <Route path="/portfolio/projects" element={<Navigate to="/projects" replace />} />
               <Route path="/portfolio/skills" element={<Skills />} />
 
               {/* Legacy flat routes — redirect-friendly aliases */}
               <Route path="/experience" element={<Experience />} />
-              <Route path="/projects" element={<Projects />} />
               <Route path="/skills" element={<Skills />} />
+
+              {/* Projects mode routes */}
+              <Route path="/projects" element={<ProjectsIndex />} />
+              <Route path="/projects/:slug" element={<ProjectDetail />} />
 
               {/* Blog mode routes */}
               <Route path="/blog" element={<BlogHome />} />
               <Route path="/blog/archive" element={<BlogArchive />} />
               <Route path="/blog/feedback" element={<BlogFeedback />} />
+              {/* Old blog slugs (also permanently redirected in vercel.json) */}
+              <Route path="/blog/RAG" element={<Navigate to="/blog/intro-to-rag" replace />} />
+              <Route
+                path="/blog/comparative-rag-lab-project-overview-&-evaluation-dataset"
+                element={<Navigate to="/blog/comparative-rag-lab-evaluation-dataset" replace />}
+              />
               <Route path="/blog/:slug" element={<BlogPost />} />
 
               {/* 404 */}

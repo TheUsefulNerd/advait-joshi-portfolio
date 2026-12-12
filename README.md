@@ -4,7 +4,7 @@ A modern, dual-audience personal website featuring a professional portfolio and 
 
 ## 🌐 Live Site
 
-**URL**: https://advaitjoshi.vercel.app/
+**URL**: https://advaitszone.com/
 
 ---
 

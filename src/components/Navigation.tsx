@@ -3,8 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTheme } from 'next-themes';
 import {
   Menu, X, Sun, Moon,
-  User, Briefcase, FolderOpen, GraduationCap, Mail,
-  BookOpen, Archive, MessageSquare
+  User, Briefcase, GraduationCap, Mail,
+  BookOpen, Archive, MessageSquare, LayoutGrid
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -12,7 +12,6 @@ import { Button } from '@/components/ui/button';
 const portfolioItems = [
   { name: 'About Me',   path: '/portfolio/about',      icon: User },
   { name: 'Experience', path: '/portfolio/experience',  icon: Briefcase },
-  { name: 'Projects',   path: '/portfolio/projects',    icon: FolderOpen },
   { name: 'Education',  path: '/portfolio/about#education',   icon: GraduationCap },
   { name: 'Contact',    path: '/portfolio/about#contact',     icon: Mail },
 ];
@@ -22,6 +21,19 @@ const blogItems = [
   { name: 'Recent Blogs',  path: '/blog',           icon: BookOpen },
   { name: 'Archive',       path: '/blog/archive',   icon: Archive },
   { name: 'Feedback Form', path: '/blog/feedback',  icon: MessageSquare },
+];
+
+// ── Projects sub-nav items ─────────────────────────────────────────────────────
+const projectItems = [
+  { name: 'All Projects', path: '/projects', icon: LayoutGrid },
+];
+
+// ── Modes (order shown in the nav) ─────────────────────────────────────────────
+type Mode = 'portfolio' | 'projects' | 'blog';
+const modes: { key: Mode; name: string; path: string }[] = [
+  { key: 'portfolio', name: 'Portfolio', path: '/portfolio/about' },
+  { key: 'projects',  name: 'Projects',  path: '/projects' },
+  { key: 'blog',      name: 'Blogs',     path: '/blog' },
 ];
 
 // ── Shared resume URL ─────────────────────────────────────────────────────────
@@ -37,16 +49,22 @@ export function Navigation() {
 
   // Determine current mode from URL
   const isPortfolio = path.startsWith('/portfolio') ||
-    ['/experience', '/projects', '/skills', '/education', '/contact'].includes(path);
+    ['/experience', '/skills', '/education', '/contact'].includes(path);
+  const isProjects = path === '/projects' || path.startsWith('/projects/');
   const isBlog = path.startsWith('/blog');
-  const isHome = !isPortfolio && !isBlog;
+  const isHome = !isPortfolio && !isProjects && !isBlog;
+  const currentMode: Mode | null = isPortfolio ? 'portfolio' : isProjects ? 'projects' : isBlog ? 'blog' : null;
+  const subNavItems =
+    currentMode === 'portfolio' ? portfolioItems :
+    currentMode === 'projects' ? projectItems :
+    currentMode === 'blog' ? blogItems : [];
 
   const isDark = theme === 'dark';
   const toggleTheme = () => setTheme(isDark ? 'light' : 'dark');
 
   // Active check helper
   const isActive = (itemPath: string) =>
-    path === itemPath || (itemPath !== '/blog' && path.startsWith(itemPath));
+    path === itemPath || (itemPath !== '/blog' && itemPath !== '/projects' && path.startsWith(itemPath));
 
   // ── Shared theme toggle button ───────────────────────────────────────────
   const ThemeToggle = () => (
@@ -67,8 +85,8 @@ export function Navigation() {
         : 'text-foreground-muted hover:text-foreground hover:bg-card-hover'
     }`;
 
-  const modeButtonClass = (active: boolean) =>
-    `px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 ${
+  const modeButtonClass = (active: boolean, compact = false) =>
+    `${compact ? 'px-2' : 'px-4'} py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 ${
       active
         ? 'bg-gradient-to-r from-purple to-blue text-white shadow-md'
         : 'text-foreground-muted hover:text-foreground hover:bg-card-hover border border-border'
@@ -94,35 +112,28 @@ export function Navigation() {
 
             {/* ── HOME STATE ─────────────────────────────────────────────── */}
             {isHome && (
-              <>
-                {/* Desktop: mode buttons + theme */}
-                <div className="hidden md:flex items-center gap-2 ml-auto">
-                  <Link to="/portfolio/about">
-                    <button className={modeButtonClass(false)}>Portfolio</button>
+              <div className="hidden md:flex items-center gap-2 ml-auto">
+                {modes.map((mode) => (
+                  <Link key={mode.key} to={mode.path}>
+                    <button className={modeButtonClass(false)}>{mode.name}</button>
                   </Link>
-                  <Link to="/blog">
-                    <button className={modeButtonClass(false)}>Blogs</button>
-                  </Link>
-                  <ThemeToggle />
-                </div>
-
-                {/* Mobile hamburger */}
-                <Button variant="ghost" size="sm" className="md:hidden ml-auto" onClick={() => setIsOpen(!isOpen)}>
-                  {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </Button>
-              </>
+                ))}
+                <ThemeToggle />
+              </div>
             )}
 
-            {/* ── PORTFOLIO STATE ────────────────────────────────────────── */}
-            {isPortfolio && (
+            {/* ── MODE STATE (Portfolio / Projects / Blogs) ──────────────── */}
+            {currentMode && (
               <>
-                {/* Portfolio mode indicator + sub-nav */}
+                {/* Active mode indicator + sub-nav */}
                 <div className="hidden md:flex items-center gap-1 mr-auto overflow-x-auto">
-                  <Link to="/portfolio/about">
-                    <button className={modeButtonClass(true)}>Portfolio</button>
-                  </Link>
+                  {modes.filter((m) => m.key === currentMode).map((mode) => (
+                    <Link key={mode.key} to={mode.path}>
+                      <button className={modeButtonClass(true)}>{mode.name}</button>
+                    </Link>
+                  ))}
                   <div className="w-px h-5 bg-border mx-1" />
-                  {portfolioItems.map((item) => {
+                  {subNavItems.map((item) => {
                     const Icon = item.icon;
                     return (
                       <Link key={item.path} to={item.path} className={navLinkClass(isActive(item.path))}>
@@ -133,55 +144,22 @@ export function Navigation() {
                   })}
                 </div>
 
-                {/* Right: Blogs switch + theme */}
+                {/* Right: switch to the other modes + theme */}
                 <div className="hidden md:flex items-center gap-2 ml-2 flex-shrink-0">
-                  <Link to="/blog">
-                    <button className={modeButtonClass(false)}>Blogs</button>
-                  </Link>
+                  {modes.filter((m) => m.key !== currentMode).map((mode) => (
+                    <Link key={mode.key} to={mode.path}>
+                      <button className={modeButtonClass(false)}>{mode.name}</button>
+                    </Link>
+                  ))}
                   <ThemeToggle />
                 </div>
-
-                {/* Mobile hamburger */}
-                <Button variant="ghost" size="sm" className="md:hidden ml-auto" onClick={() => setIsOpen(!isOpen)}>
-                  {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </Button>
               </>
             )}
 
-            {/* ── BLOG STATE ─────────────────────────────────────────────── */}
-            {isBlog && (
-              <>
-                {/* Blog mode indicator + sub-nav */}
-                <div className="hidden md:flex items-center gap-1 mr-auto overflow-x-auto">
-                  <Link to="/blog">
-                    <button className={modeButtonClass(true)}>Blogs</button>
-                  </Link>
-                  <div className="w-px h-5 bg-border mx-1" />
-                  {blogItems.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <Link key={item.path} to={item.path} className={navLinkClass(isActive(item.path))}>
-                        <Icon className="w-3.5 h-3.5" />
-                        <span className="whitespace-nowrap">{item.name}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-
-                {/* Right: Portfolio switch + theme */}
-                <div className="hidden md:flex items-center gap-2 ml-2 flex-shrink-0">
-                  <Link to="/portfolio/about">
-                    <button className={modeButtonClass(false)}>Portfolio</button>
-                  </Link>
-                  <ThemeToggle />
-                </div>
-
-                {/* Mobile hamburger */}
-                <Button variant="ghost" size="sm" className="md:hidden ml-auto" onClick={() => setIsOpen(!isOpen)}>
-                  {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </Button>
-              </>
-            )}
+            {/* Mobile hamburger */}
+            <Button variant="ghost" size="sm" className="md:hidden ml-auto" onClick={() => setIsOpen(!isOpen)}>
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </Button>
           </div>
         </div>
 
@@ -191,12 +169,11 @@ export function Navigation() {
             <div className="px-4 py-4 space-y-1">
               {/* Mode switcher row */}
               <div className="flex gap-2 pb-3 border-b border-border mb-3">
-                <Link to="/portfolio/about" onClick={() => setIsOpen(false)} className="flex-1">
-                  <button className={`w-full ${modeButtonClass(isPortfolio)}`}>Portfolio</button>
-                </Link>
-                <Link to="/blog" onClick={() => setIsOpen(false)} className="flex-1">
-                  <button className={`w-full ${modeButtonClass(isBlog)}`}>Blogs</button>
-                </Link>
+                {modes.map((mode) => (
+                  <Link key={mode.key} to={mode.path} onClick={() => setIsOpen(false)} className="flex-1 min-w-0">
+                    <button className={`w-full ${modeButtonClass(currentMode === mode.key, true)}`}>{mode.name}</button>
+                  </Link>
+                ))}
                 <button
                   onClick={() => { toggleTheme(); }}
                   className="p-2 rounded-lg border border-border hover:bg-card-hover transition-all"
@@ -207,26 +184,7 @@ export function Navigation() {
               </div>
 
               {/* Contextual sub-nav items */}
-              {isPortfolio && portfolioItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    onClick={() => setIsOpen(false)}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${
-                      isActive(item.path)
-                        ? 'bg-primary/10 text-primary border border-primary/20'
-                        : 'text-foreground-muted hover:text-foreground hover:bg-card-hover'
-                    }`}
-                  >
-                    <Icon className="w-5 h-5" />
-                    <span>{item.name}</span>
-                  </Link>
-                );
-              })}
-
-              {isBlog && blogItems.map((item) => {
+              {subNavItems.map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link
