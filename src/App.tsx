@@ -23,6 +23,7 @@ import BlogHome from "./pages/blog/BlogHome";
 import BlogArchive from "./pages/blog/BlogArchive";
 import BlogPost from "./pages/blog/BlogPost";
 import BlogFeedback from "./pages/blog/BlogFeedback";
+import BlogSubscription from "./pages/blog/BlogSubscription";
 
 import NotFound from "./pages/NotFound";
 
@@ -69,6 +70,7 @@ const App = () => (
               <Route path="/blog" element={<BlogHome />} />
               <Route path="/blog/archive" element={<BlogArchive />} />
               <Route path="/blog/feedback" element={<BlogFeedback />} />
+              <Route path="/blog/subscription" element={<BlogSubscription />} />
               {/* Old blog slugs (also permanently redirected in vercel.json) */}
               <Route path="/blog/RAG" element={<Navigate to="/blog/intro-to-rag" replace />} />
               <Route

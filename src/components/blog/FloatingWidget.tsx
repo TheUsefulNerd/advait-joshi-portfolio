@@ -53,7 +53,7 @@ export function FloatingWidget({ currentPostSlug, currentPostTitle }: FloatingWi
 
     setSStatus('submitting');
     const payload: SubscriberInsert = {
-      email: sEmail.trim(),
+      email: sEmail.trim().toLowerCase(),
     };
 
     const { error } = await supabase.from('subscribers').insert(payload);
@@ -64,7 +64,7 @@ export function FloatingWidget({ currentPostSlug, currentPostTitle }: FloatingWi
     } else {
       setSStatus('success');
       setSEmail('');
-      setTimeout(() => setSStatus('idle'), 5000);
+      setTimeout(() => setSStatus('idle'), 8000);
     }
   };
 
@@ -208,8 +208,8 @@ export function FloatingWidget({ currentPostSlug, currentPostTitle }: FloatingWi
 
               {sStatus === 'success' ? (
                 <div style={{ padding: '1rem', textAlign: 'center', background: 'var(--blog-bg-secondary)', borderRadius: '6px' }}>
-                  <p style={{ fontWeight: 500, margin: 0 }}>Subscribed!</p>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--blog-text-muted)', margin: '0.25rem 0 0' }}>Thanks for joining.</p>
+                  <p style={{ fontWeight: 500, margin: 0 }}>Almost there!</p>
+                  <p style={{ fontSize: '0.8rem', color: 'var(--blog-text-muted)', margin: '0.25rem 0 0' }}>Check your inbox and click the link to confirm.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubscribeSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
