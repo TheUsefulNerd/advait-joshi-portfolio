@@ -398,3 +398,12 @@ button.ib{padding:0;font:inherit}
 .lm button{font:inherit;font-weight:700;color:var(--teal);display:inline-flex;gap:8px;align-items:center;background:none;border:0;border-bottom:2px solid currentColor;padding:0 0 2px;cursor:pointer}
 .dark .lm button{color:#5fd4c6}
 .hero .me-img{width:auto!important;max-width:none}
+
+/* Mobile fixes from on-device review */
+/* Hero: size the photo to the visible screen so the greeting and buttons clear the dock. */
+@media (max-width:860px){
+  .hero .me-img,.hero .me-img.reveal,.hero .me-img.reveal.in{height:clamp(250px,calc(100svh - 390px),400px)}
+}
+/* Blog card mini posts: long titles cap at 2 lines so the stack never rides up into the pills. */
+.mini .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:520px){.stack{min-height:220px}}

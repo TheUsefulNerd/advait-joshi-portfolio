@@ -71,3 +71,10 @@
 /* Update opened from a Home card: brief highlight */
 .pg-about .ui{scroll-margin:120px}
 .pg-about .ui.hl{background:color-mix(in srgb,var(--teal) 14%,transparent);transition:background .6s}
+
+/* Mobile: keep the three tabs on one line */
+@media (max-width:520px){
+  .pg-about .tabs{gap:0;overflow-x:auto;scrollbar-width:none}
+  .pg-about .tabs::-webkit-scrollbar{display:none}
+  .pg-about .tabs button{white-space:nowrap;padding:13px 10px 12px;font-size:14px}
+}
