@@ -1,0 +1,19 @@
+/* Small single-card pages: feedback, newsletter status, 404 */
+.pg-simple .box{max-width:620px;margin:56px auto 0;padding:0 24px}
+.pg-simple .card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:0 30px 60px -44px rgba(14,116,144,.5)}
+.pg-simple .card.center{text-align:center}
+.pg-simple .card .em{font-size:52px}
+.pg-simple .card h2{font-size:26px;font-weight:800;letter-spacing:-.025em;margin-top:10px}
+.pg-simple .card p{color:var(--muted);font-size:16px;line-height:1.6;margin-top:8px}
+.pg-simple label{display:block;font-size:13px;font-weight:700;margin:20px 0 8px}
+.pg-simple label:first-child{margin-top:0}
+.pg-simple input,.pg-simple textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}
+.pg-simple input:focus,.pg-simple textarea:focus{border-color:var(--teal2);box-shadow:0 0 0 4px rgba(20,184,166,.15)}
+.pg-simple textarea{min-height:140px;resize:vertical}
+.pg-simple .rate{display:flex;gap:8px}
+.pg-simple .rate button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:700;cursor:pointer;transition:all .2s}
+.pg-simple .rate button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.pg-simple .go{margin-top:24px;display:inline-flex;font:inherit;font-size:15px;font-weight:700;padding:13px 24px;border-radius:999px;border:0;background:var(--teal);color:#fff;cursor:pointer;transition:transform .2s}
+.pg-simple .go:hover{transform:translateY(-2px)}
+.pg-simple .go.full{width:100%;justify-content:center}
+.pg-simple .go:disabled{opacity:.6;cursor:default;transform:none}

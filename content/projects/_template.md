@@ -11,7 +11,7 @@
 # slug        URL id: lowercase, hyphenated, ASCII only -> /projects/<slug>
 # title       Project name, shown on the card and page.
 # tagline     One sentence. Card text (3 lines max) and link-preview description.
-# status      One of: Live | Demo video | In progress | Archived
+# status      One of: Live | Demo video | Completed | In progress | Archived
 # tags        Tech / topics. The card shows the first 4, the page shows all.
 # liveUrl     Deployed app. Shows the "Try it live" button. Leave "" if none.
 # githubUrl   Repository. Shows the "Source code" button. Leave "" if none.
@@ -27,6 +27,11 @@
 # order       Number. Lower comes first on /projects.
 # date        YYYY-MM-DD. Used for sitemap lastmod and tie-breaking order.
 # draft       true = hidden everywhere (page, grid, sitemap). Set false to publish.
+# featured    true = the big card at the top of /projects (one project at a time).
+# emoji       Shown on the card when there is no cover image.
+# seriesUrl   Optional: blog post for a "Read the series" button (e.g. /blog/my-post).
+# stages      Optional: number of parts in the series (shows a progress bar).
+# stagesDone  Optional: how many parts are done.
 # ─────────────────────────────────────────────────────────────────────────────
 slug: "my-project"
 title: "My Project"
