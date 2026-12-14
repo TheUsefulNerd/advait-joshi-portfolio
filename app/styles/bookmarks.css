@@ -1,0 +1,36 @@
+.pg-bookmarks .nowg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.pg-bookmarks .nc{position:relative;display:flex;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 24px 50px -34px rgba(14,116,144,.45);overflow:hidden;transition:transform .25s}
+.pg-bookmarks .nc:hover{transform:translateY(-3px)}
+.pg-bookmarks .nc .bk{flex:none;width:96px;height:132px;border-radius:6px 12px 12px 6px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:800;font-size:12px;line-height:1.2;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 14px 24px -12px rgba(0,0,0,.4)}
+.pg-bookmarks .nc .k{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--teal)}
+.pg-bookmarks .nc h3{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-top:6px;line-height:1.2}
+.pg-bookmarks .nc .by{font-size:14px;color:var(--muted);margin-top:4px}
+.pg-bookmarks .bar{height:6px;border-radius:6px;background:var(--soft);margin-top:16px;overflow:hidden}
+.pg-bookmarks .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#0e7490,#14b8a6)}
+.pg-bookmarks .pct{font-size:12.5px;color:var(--faint);margin-top:8px}
+.pg-bookmarks .fl2{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:70px}
+.pg-bookmarks .pl{display:flex;gap:8px;flex-wrap:wrap}
+.pg-bookmarks .pl button{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;transition:all .2s}
+.pg-bookmarks .pl button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.pg-bookmarks .pl.sm button{font-size:13px;padding:7px 13px}
+.pg-bookmarks .list{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.pg-bookmarks .bmr{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:center;padding:22px 26px;border-top:1px solid var(--line);transition:background .2s}
+.pg-bookmarks .bmr:first-child{border-top:0}
+.pg-bookmarks .bmr:hover{background:var(--soft)}
+.dark .pg-bookmarks .bmr:hover{background:#18292a}
+.pg-bookmarks .bmr .ic{width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:24px}
+.dark .pg-bookmarks .bmr .ic{background:#1b2c2c}
+.pg-bookmarks .bmr .tt{font-size:17.5px;font-weight:700;letter-spacing:-.01em}
+.pg-bookmarks .bmr .ar{color:var(--teal);opacity:0;transition:opacity .2s}
+.pg-bookmarks .bmr:hover .ar{opacity:1}
+.pg-bookmarks .bmr .src{font-size:13px;color:var(--faint);margin-top:2px}
+.pg-bookmarks .bmr p{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.5}
+.pg-bookmarks .bmr .rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pg-bookmarks .bmr .dt{font-size:12.5px;color:var(--faint)}
+.pg-bookmarks .hint{margin-top:16px;font-size:13px;color:var(--faint);text-align:center}
+.pg-bookmarks .hint code{background:var(--soft);color:var(--teal);padding:2px 7px;border-radius:6px;font-size:12px}
+@media (max-width:760px){.pg-bookmarks .nowg{grid-template-columns:1fr}
+.pg-bookmarks .bmr{grid-template-columns:44px 1fr;padding:18px}
+.pg-bookmarks .bmr .ic{width:44px;height:44px;font-size:20px}
+.pg-bookmarks .bmr .rt{grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start}
+.pg-bookmarks .nc .bk{width:76px;height:106px}}.pg-bookmarks .nc .bk{overflow:hidden;overflow-wrap:anywhere;hyphens:auto}

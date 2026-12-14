@@ -1,14 +1,3 @@
 {
-  "redirects": [
-    { "source": "/blog/RAG", "destination": "/blog/intro-to-rag", "permanent": true },
-    {
-      "source": "/blog/comparative-rag-lab-project-overview-&-evaluation-dataset",
-      "destination": "/blog/comparative-rag-lab-evaluation-dataset",
-      "permanent": true
-    },
-    { "source": "/portfolio/projects", "destination": "/projects", "permanent": true }
-  ],
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  "framework": "nextjs"
 }

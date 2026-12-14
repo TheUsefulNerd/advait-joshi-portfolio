@@ -1,0 +1,42 @@
+.pg-contact .socr{display:flex;gap:10px;flex-wrap:wrap}
+.pg-contact .socr .s{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;padding:7px 16px 7px 7px;border-radius:999px;background:var(--card);border:1px solid var(--line);transition:all .2s}
+.pg-contact .socr .s:hover{border-color:var(--teal);transform:translateY(-2px)}
+.pg-contact .socr .s span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:800}
+.pg-contact .pcw{max-width:1000px;margin:56px auto 0;padding:0 24px}
+.pg-contact .card2{position:relative;background:#fffdf8;border-radius:10px;box-shadow:0 2px 0 #e9e1cf,0 40px 80px -40px rgba(60,40,10,.35);display:grid;grid-template-columns:1fr 1fr;padding:40px;gap:40px;transform:rotate(-.6deg);transition:transform .4s}
+.pg-contact .card2:hover{transform:rotate(0)}
+.dark .pg-contact .card2{background:#162222;box-shadow:0 2px 0 #0c1414,0 40px 80px -40px rgba(0,0,0,.7)}
+.pg-contact .card2:before{content:'';position:absolute;inset:12px;border:2px dashed rgba(14,116,144,.25);border-radius:6px;pointer-events:none}
+.pg-contact .card2 .l{border-right:1.5px solid #e6dcc8;padding-right:40px;display:flex;flex-direction:column}
+.dark .pg-contact .card2 .l{border-color:#2a3a3a}
+.pg-contact .card2 .hd{font-family:'Segoe Script','Brush Script MT',cursive;font-size:34px;color:var(--teal);line-height:1.2}
+.dark .pg-contact .card2 .hd{color:#5fd4c6}
+.pg-contact .card2 textarea{flex:1;margin-top:14px;min-height:220px;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:32px;border:0;outline:none;resize:none;color:var(--text);background:repeating-linear-gradient(transparent 0 31px,#e6dcc8 31px 32px);padding:0}
+.dark .pg-contact .card2 textarea{background:repeating-linear-gradient(transparent 0 31px,#2a3a3a 31px 32px)}
+.pg-contact .card2 .r{display:flex;flex-direction:column}
+.pg-contact .stamp{align-self:flex-end;width:96px;height:116px;background:linear-gradient(160deg,#0e7490,#14b8a6);border-radius:4px;display:grid;place-items:center;font-size:40px;position:relative;box-shadow:0 0 0 5px #fffdf8,0 0 0 6px #d8ccb3;transform:rotate(4deg)}
+.dark .pg-contact .stamp{box-shadow:0 0 0 5px #162222,0 0 0 6px #2a3a3a}
+.pg-contact .stamp small{position:absolute;bottom:6px;font-size:9px;font-weight:800;letter-spacing:.1em;color:#fff}
+.pg-contact .pm{position:absolute;right:150px;top:56px;width:90px;height:90px;border:2px solid rgba(14,116,144,.35);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:rgba(14,116,144,.55);transform:rotate(-14deg)}
+.pg-contact .to{margin-top:40px;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--faint)}
+.pg-contact .to b{display:block;font-family:'Segoe Script','Brush Script MT',cursive;font-size:22px;letter-spacing:0;color:var(--text);font-weight:400;margin-top:6px}
+.pg-contact .ln{margin-top:22px}
+.pg-contact .ln label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--faint)}
+.pg-contact .ln input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:0;border-bottom:1.5px solid #e6dcc8;background:transparent;color:var(--text);padding:8px 0;outline:none}
+.dark .pg-contact .ln input{border-color:#2a3a3a}
+.pg-contact .ln input:focus{border-color:var(--teal2)}
+.pg-contact .pbtn{margin-top:auto;padding-top:26px}
+.pg-contact .pbtn button{width:100%;font:inherit;font-size:15px;font-weight:700;padding:14px;border-radius:999px;border:0;background:var(--teal);color:#fff;cursor:pointer;transition:transform .2s}
+.pg-contact .pbtn button:hover{transform:translateY(-2px)}
+.pg-contact .card2.flown{animation:fly 1s forwards cubic-bezier(.6,-.2,.7,1)}
+@keyframes fly{to{transform:translate(120vw,-40px) rotate(12deg);opacity:0}}
+.pg-contact .thanks{display:none;text-align:center;padding:80px 0}
+.pg-contact .thanks div{font-size:56px}
+.pg-contact .thanks b{display:block;font-size:26px;margin-top:12px}
+.pg-contact .thanks p{color:var(--muted);margin-top:6px}
+.pg-contact .under{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px;font-size:14px;color:var(--muted)}
+.pg-contact .under a.cp{color:var(--teal);font-weight:700}
+@media (max-width:760px){.pg-contact .card2{grid-template-columns:1fr;padding:28px;gap:24px;transform:none}
+.pg-contact .card2 .l{border-right:0;border-bottom:1.5px solid #e6dcc8;padding:0 0 24px}
+.pg-contact .pm{display:none}
+.pg-contact .stamp{width:76px;height:92px;font-size:30px}}
